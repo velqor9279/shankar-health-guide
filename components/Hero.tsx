@@ -1,81 +1,71 @@
-import { Translation } from '@/lib/translations';
-import { ShieldCheck } from 'lucide-react';
+import { siteConfig } from '@/lib/siteConfig';
+import { translations, Language } from '@/lib/translations';
+import { CheckCircle, MessageCircle, ChevronRight } from 'lucide-react';
 
-export default function Hero({ lang, t }: { lang: 'hi' | 'en'; t: Translation }) {
-  const waUrl = `https://wa.me/919430027047?text=${encodeURIComponent(t.waGreeting)}`;
+export default function Hero({ lang = 'hi' }: { lang?: Language }) {
+  const t = translations[lang];
 
   return (
-    <section className="relative bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/hero-top-bg.jpeg')" }}><div className="absolute inset-0 bg-white/55 pointer-events-none" /><div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 flex flex-col md:flex-row items-center gap-10">
-      <div className="flex-1">
-        <span className="inline-block bg-emerald-100 text-[#1B5E3C] text-xs font-bold px-3.5 py-1.5 rounded-full mb-4">
-          {t.hero.badge}
-        </span>
-        <h1 className="text-4xl md:text-5xl font-bold text-[#1A2421] leading-tight mb-4">
-          {t.hero.headline}
-        </h1>
-        <p className="text-lg text-[#4B5B54] leading-relaxed mb-7">
-          {t.hero.subheadline}
-        </p>
-        <div className="flex flex-wrap gap-4">
-          <a
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3.5 bg-[#1B5E3C] text-white rounded-2xl font-bold hover:bg-[#14472D] transition-colors shadow-sm"
-          >
-            {t.hero.ctaPrimary}
-          </a>
-          <a
-            href="#programs"
-            className="px-6 py-3.5 bg-white border border-[#E5E9E4] rounded-2xl font-bold text-[#1A2421] hover:bg-[#F6F4EC] transition-colors"
-          >
-            {t.hero.ctaSecondary}
-          </a>
+    <section id="home" className="relative py-20 lg:py-24 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/hero-top-bg.jpeg')" }}>
+      <div className="absolute inset-0 bg-white/35 pointer-events-none" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h1 className="font-heading font-extrabold text-4xl lg:text-5xl text-deep mb-6">
+            {t.hero.headline}
+          </h1>
+          <p className="font-body text-lg text-ink mb-8">
+            {t.hero.description}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 mb-8">
+            <a href="#contact" className="bg-primary text-white px-6 py-3 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-deep transition-colors">
+              {t.hero.ctaPrimary}
+            </a>
+            <a href="#programs" className="bg-soft text-primary px-6 py-3 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-white border border-soft hover:border-primary transition-colors">
+              {t.hero.ctaSecondary} <ChevronRight size={18} />
+            </a>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              lang === 'hi' ? 'पर्सनल गाइडेंस' : 'Personalized Guidance',
+              lang === 'hi' ? 'लगातार सपोर्ट' : 'Ongoing Support',
+              lang === 'hi' ? 'आसान वेलनेस' : 'Flexible Wellness'
+            ].map((point) => (
+              <div key={point} className="flex items-center gap-2 text-sm font-medium text-ink">
+                <CheckCircle size={18} className="text-primary" /> {point}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/* Right Column: Profile Card + FSSAI Badge Box */}
-      <div className="flex-1 w-full flex flex-col gap-4">
-        {/* Profile Card with Background Image */}
-        <div
-          className="relative w-full min-h-[260px] rounded-3xl overflow-hidden shadow-lg border border-emerald-900/20 flex items-center justify-center p-8 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/hero-card-bg.jpeg')" }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F3D27]/85 via-[#0F3D27]/55 to-[#0F3D27]/45" />
-
-          <div className="relative z-10 text-center">
-            <div className="w-24 h-24 bg-white/95 backdrop-blur-sm rounded-full mx-auto mb-4 flex items-center justify-center text-[#1B5E3C] text-2xl font-extrabold shadow-md border-2 border-[#E6B84C]">
-              SK
+        <div className="relative bg-cover bg-center bg-no-repeat rounded-2xl overflow-hidden shadow-2xl" style={{ backgroundImage: "url('/images/hero-card-bg.jpeg')" }}>
+            <div className="absolute inset-0 bg-gradient-to-br from-[#0B3028]/85 via-[#0B3028]/55 to-[#0B3028]/45 pointer-events-none" />
+            <div className="relative z-10 p-8 text-white">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-20 h-20 bg-white rounded-full overflow-hidden border-2 border-primary flex items-center justify-center text-primary font-bold text-2xl">
+                     SK
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-xl">{siteConfig.name}</h3>
+                    <p className="text-soft font-semibold text-sm opacity-90">
+                      {lang === 'hi' ? 'हर्बलाइफ सुपरवाइज़र' : siteConfig.designation}
+                    </p>
+                  </div>
+                </div>
+                <div className="bg-white/10 backdrop-blur-sm p-5 rounded-xl border border-white/20">
+                  <h4 className="font-bold mb-2">
+                    {lang === 'hi' ? 'FSSAI रजिस्ट्रेशन' : 'FSSAI Registration'}
+                  </h4>
+                  <div className="space-y-1 text-sm opacity-90">
+                    <p>{lang === 'hi' ? 'नंबर' : 'No'}: {siteConfig.fssai.number}</p>
+                    <p>{lang === 'hi' ? 'कैटेगरी' : 'Category'}: {lang === 'hi' ? 'डायरेक्ट सेलर' : siteConfig.fssai.category}</p>
+                    <p className="font-bold text-soft">{lang === 'hi' ? 'कब तक वैलिड है' : 'Valid till'}: {siteConfig.fssai.validTill}</p>
+                  </div>
+                  <a href={siteConfig.fssai.link} target="_blank" rel="noopener noreferrer" className="text-xs text-soft underline mt-4 block hover:text-white transition-colors">
+                    {lang === 'hi' ? 'FOSCOS पर चेक करें' : 'Verify on FOSCOS'}
+                  </a>
+                </div>
             </div>
-            <h3 className="font-bold text-2xl text-white drop-shadow-sm">
-              {t.nav.name}
-            </h3>
-            <p className="text-emerald-100 font-medium mt-1">
-              {lang === 'hi' ? 'हर्बलाइफ सुपरवाइज़र' : 'Herbalife Supervisor'}
-            </p>
-          </div>
         </div>
-
-        {/* FSSAI Registered / Approved Box right under Hero Card */}
-        <div className="w-full bg-white rounded-2xl border border-[#E5E9E4] shadow-sm px-6 py-4 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-100 text-[#1B5E3C] flex items-center justify-center flex-shrink-0">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-[#1B5E3C]">
-              {lang === 'hi' ? 'FSSAI पंजीकृत एवं स्वीकृत' : 'FSSAI Registered & Approved'}
-            </p>
-            <p className="text-base font-extrabold text-[#1A2421] tracking-wide">
-              {lang === 'hi' ? 'पंजीकरण संख्या: 20426171000447' : 'Reg. No: 20426171000447'}
-            </p>
-            <p className="text-xs text-[#4B5B54] mt-0.5">
-              {lang === 'hi'
-                ? 'डायरेक्ट सेलर • वैधता: 19-12-2031 तक'
-                : 'Direct Seller • Valid till: 19-12-2031'}
-            </p>
-          </div>
-        </div>
-      </div>
       </div>
     </section>
   );

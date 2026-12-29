@@ -1,19 +1,25 @@
-import { Plus_Jakarta_Sans, Noto_Sans_Devanagari } from 'next/font/google';
+import { Plus_Jakarta_Sans, Inter, Noto_Sans_Devanagari } from 'next/font/google';
 import './globals.css';
+import { siteConfig } from '@/lib/siteConfig';
 
-const enFont = Plus_Jakarta_Sans({ 
+const headingFont = Plus_Jakarta_Sans({ 
   subsets: ['latin'],
-  variable: '--font-en',
+  variable: '--font-heading',
 });
 
-const hiFont = Noto_Sans_Devanagari({ 
+const bodyFont = Inter({
+  subsets: ['latin'],
+  variable: '--font-body',
+});
+
+const hindiFont = Noto_Sans_Devanagari({ 
   subsets: ['devanagari'],
-  variable: '--font-hi',
+  variable: '--font-hindi',
 });
 
 export const metadata = {
-  title: "Shankar Health Guide | Herbalife Supervisor",
-  description: 'Independent Herbalife Supervisor & Wellness Coach',
+  title: `${siteConfig.name} | ${siteConfig.title}`,
+  description: 'Personalized nutrition and wellness guidance from an independent Herbalife Supervisor.',
 };
 
 export default function RootLayout({
@@ -22,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="hi" className={`${enFont.variable} ${hiFont.variable}`}>
-      <body className="font-sans antialiased text-[#1A2421] bg-[#FBFBF7]">
+    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable} ${hindiFont.variable}`}>
+      <body suppressHydrationWarning className="font-body antialiased text-ink bg-bg">
         {children}
       </body>
     </html>
