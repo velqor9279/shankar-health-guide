@@ -8,7 +8,7 @@ export default function Reviews({ lang = 'hi' }: { lang?: Language }) {
   const t = translations[lang].reviews;
 
   return (
-    <section id="reviews" className="relative py-20 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/reviews-bg.jpg')" }}>
+    <section id="reviews" className="scroll-mt-24 relative py-20 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/reviews-bg.jpg')" }}>
       <div className="absolute inset-0 bg-white/45 pointer-events-none" />
       <div className="relative z-10 max-w-3xl mx-auto px-4">
         <h2 className="text-3xl font-bold text-deep mb-10 text-center">

@@ -24,7 +24,7 @@ export default function BmiCalculator({ lang = 'hi' }: { lang?: Language }) {
   };
 
   return (
-    <section id="bmi" className="py-20 bg-transparent">
+    <section id="bmi" className="scroll-mt-24 py-20 bg-transparent">
       <div className="max-w-4xl mx-auto px-4">
         <h2 className="text-3xl font-bold text-deep mb-8 text-center">{t.title}</h2>
         <div className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl border border-soft shadow-sm">

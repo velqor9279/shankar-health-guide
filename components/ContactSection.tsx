@@ -5,7 +5,7 @@ import { Language, translations } from '@/lib/translations';
 export default function ContactSection({ lang = 'hi' }: { lang?: Language }) {
   const t = translations[lang].contactSection;
   return (
-    <section className="py-20 bg-bg">
+    <section className="scroll-mt-24 py-20 bg-bg">
       <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
         <div>
           <h2 className="text-4xl font-bold text-deep mb-6">{t.title}</h2>

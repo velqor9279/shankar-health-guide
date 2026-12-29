@@ -7,7 +7,7 @@ export default function Programs({ lang = 'en' }: { lang?: Language }) {
   const ICONS = [Scale, Zap, Utensils, Users];
 
   return (
-    <section id="programs" className="py-20 bg-transparent">
+    <section id="programs" className="scroll-mt-24 py-20 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl sm:text-4xl font-bold text-deep mb-14 text-center">
           {t.programs.title}

@@ -28,7 +28,7 @@ export default function ContactForm({ lang = 'hi' }: { lang?: Language }) {
   };
 
   return (
-    <section id="contact" className="relative py-20 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/consultation-bg.jpeg')" }}>
+    <section id="contact" className="scroll-mt-24 relative py-20 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/consultation-bg.jpeg')" }}>
       <div className="absolute inset-0 bg-white/40 pointer-events-none" />
       <div className="relative z-10 max-w-2xl mx-auto px-4">
         <h2 className="text-3xl font-bold text-deep mb-8 text-center">{t.title}</h2>

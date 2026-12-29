@@ -29,7 +29,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${headingFont.variable} ${bodyFont.variable} ${hindiFont.variable}`}>
-      <body suppressHydrationWarning className="font-body antialiased text-ink bg-bg">
+      <body suppressHydrationWarning className="overflow-x-hidden font-body antialiased text-ink bg-bg">
         {children}
       </body>
     </html>

@@ -33,7 +33,7 @@ export default function About({ lang = 'en' }: { lang?: Language }) {
   const ICONS = [User, HeartHandshake, CheckCircle2, ShieldCheck];
 
   return (
-    <section id="about" className="py-20 bg-transparent">
+    <section id="about" className="scroll-mt-24 py-20 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">

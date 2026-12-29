@@ -4,7 +4,7 @@ import { MessageCircle, Mail, Link } from "lucide-react";
 
 export default function LiveSessions({ lang = 'en' }: { lang?: Language }) {
   return (
-    <section className="py-20 bg-transparent text-deep">
+    <section className="scroll-mt-24 py-20 bg-transparent text-deep">
       <div className="max-w-4xl mx-auto px-4 text-center">
         <h2 className="text-3xl sm:text-4xl font-bold mb-6">
           {lang === 'en' ? "Join Our Live Wellness Community" : "हमारे लाइव वेलनेस ग्रुप से जुड़ें"}

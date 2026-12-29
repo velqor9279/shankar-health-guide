@@ -4,7 +4,7 @@ import { Language, translations } from '@/lib/translations';
 export default function Footer({ lang = 'hi' }: { lang?: Language }) {
   const t = translations[lang].footer;
   return (
-    <footer className="bg-deep text-white py-16">
+    <footer className="bg-deep text-white pt-16 pb-24 sm:pb-16">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           <div className="md:col-span-2">

@@ -8,7 +8,7 @@ export default function Faq({ lang = 'hi' }: { lang?: Language }) {
     const t = translations[lang].faq;
 
     return (
-        <section id="faq" className="py-20 bg-white">
+        <section id="faq" className="scroll-mt-24 py-20 bg-white">
             <div className="max-w-3xl mx-auto px-4">
                 <h2 className="text-3xl font-bold text-deep mb-10 text-center">{t.title}</h2>
                 <div className="space-y-4">
